@@ -238,6 +238,27 @@
   .ing-section { margin: 16px 0 8px; font-size: 0.95rem; color: var(--accent); text-transform: none; }
   .notes-list { margin: 6px 0 0 18px; padding: 0; }
   .notes-list li { margin-bottom: 4px; }
+  .mode-toggle { display: flex; gap: 8px; margin: 12px 0 4px; }
+  .mode-btn { flex: 1; background: var(--card); color: var(--text-secondary); border: 1px solid #334155; border-radius: 10px; padding: 10px 8px; font-size: 0.95rem; cursor: pointer; }
+  .mode-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+  .servings button.fam-link, button.fam-link { display: block; width: auto; height: auto; border-radius: 0; background: none; border: none; color: var(--accent); font-size: 0.9rem; cursor: pointer; padding: 12px 0 0; text-decoration: underline; text-align: left; }
+  .fam-summary { font-size: 0.85rem; color: var(--text-secondary); margin-top: 10px; }
+  .tm-warning { background: rgba(249, 115, 22, 0.15); border: 1px solid rgba(249, 115, 22, 0.5); border-radius: 12px; padding: 12px 16px; margin: 16px 0; font-size: 0.9rem; color: var(--text); }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px; z-index: 100; overflow-y: auto; }
+  .modal { background: var(--bg); border: 1px solid #334155; border-radius: 16px; padding: 20px; width: 100%; max-width: 440px; }
+  .modal h3 { margin-top: 0; }
+  .fam-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #1e293b; }
+  .fam-row label { font-size: 0.95rem; }
+  .fam-row small { display: block; color: var(--text-secondary); font-size: 0.78rem; }
+  .fam-row input { width: 80px; background: var(--card); color: var(--text); border: 1px solid #475569; border-radius: 8px; padding: 8px; font-size: 1rem; text-align: center; }
+  .fam-stepper { display: flex; align-items: center; gap: 10px; }
+  .fam-stepper button { background: var(--accent); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+  .fam-stepper span { min-width: 24px; text-align: center; font-size: 1.2rem; font-weight: 600; }
+  .fam-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .fam-actions button { flex: 1; min-width: 110px; border: none; border-radius: 10px; padding: 12px; font-size: 0.95rem; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-secondary { background: #334155; color: white; }
+  .btn-danger { background: transparent; color: #f87171; border: 1px solid #7f1d1d !important; }
   .notes { background: rgba(234, 179, 8, 0.15); border-radius: 12px; padding: 16px; margin-top: 16px; font-size: 0.9rem; color: var(--text-secondary); }
 
   .pagination {
@@ -7535,9 +7556,11 @@ const recipes = [
         "preparation": "congelados"
       },
       {
-        "name": "agua hasta 1 L del vaso",
-        "quantity": null,
-        "unit": null
+        "name": "agua",
+        "quantity": 1,
+        "unit": "l",
+        "familyQuantity": 1.5,
+        "preparation": "hasta 1 L del vaso"
       },
       {
         "name": "cdita sal",
@@ -14952,9 +14975,10 @@ const recipes = [
     ],
     "ingredients": [
       {
-        "name": "jugo de 1 limón",
-        "quantity": null,
-        "unit": null
+        "name": "jugo de limón",
+        "quantity": 1,
+        "unit": "limón",
+        "familyQuantity": 2.0
       },
       {
         "name": "ajo",
@@ -17881,9 +17905,10 @@ const recipes = [
         "familyQuantity": 1
       },
       {
-        "name": "zumo de 1/2 limón",
-        "quantity": null,
-        "unit": null
+        "name": "zumo de limón",
+        "quantity": 0.5,
+        "unit": "limón",
+        "familyQuantity": 0.5
       },
       {
         "name": "tahini",
@@ -18838,9 +18863,11 @@ const recipes = [
         "section": "Chimichurri (Well Fed, p. 55)"
       },
       {
-        "name": "chile en copos solo para adultos",
+        "name": "chile en copos",
         "quantity": null,
         "unit": null,
+        "preparation": "solo para adultos",
+        "optional": true,
         "section": "Chimichurri (Well Fed, p. 55)"
       }
     ],
@@ -19183,9 +19210,10 @@ const recipes = [
         "section": "Gremolata"
       },
       {
-        "name": "ralladura de 1 naranja",
-        "quantity": null,
-        "unit": null,
+        "name": "ralladura de naranja",
+        "quantity": 1,
+        "unit": "naranja",
+        "familyQuantity": 1.0,
         "section": "Gremolata"
       },
       {
@@ -19385,9 +19413,10 @@ const recipes = [
         "section": "Salsa"
       },
       {
-        "name": "zumo de 2 limones",
-        "quantity": null,
-        "unit": null,
+        "name": "zumo de limón",
+        "quantity": 2,
+        "unit": "limones",
+        "familyQuantity": 2.0,
         "section": "Salsa"
       }
     ],
@@ -19569,9 +19598,11 @@ const recipes = [
         "preparation": "kiwi, mandarina o 300 g de frutos rojos"
       },
       {
-        "name": "queso fresco batido para los adultos",
+        "name": "queso fresco batido",
         "quantity": null,
-        "unit": null
+        "unit": null,
+        "preparation": "solo para adultos",
+        "optional": true
       }
     ],
     "steps": [
@@ -20059,9 +20090,11 @@ const recipes = [
         "preparation": "sustituye a la soja y a la salsa de ostras, que llevan trigo"
       },
       {
-        "name": "chile en copos solo para adultos",
+        "name": "chile en copos",
         "quantity": null,
-        "unit": null
+        "unit": null,
+        "preparation": "solo para adultos",
+        "optional": true
       },
       {
         "name": "Arroz integral aparte",
@@ -20472,9 +20505,10 @@ const recipes = [
         "familyQuantity": 3
       },
       {
-        "name": "zumo de 2 limones",
-        "quantity": null,
-        "unit": null
+        "name": "zumo de limón",
+        "quantity": 2,
+        "unit": "limones",
+        "familyQuantity": 2.0
       },
       {
         "name": "comino",
@@ -20945,14 +20979,16 @@ const recipes = [
         "preparation": "1 cdta pimentón, ½ cdta comino, ½ cdta cilantro molido, 1 ajo, 1 cdta jengibre; nada de pasta de bote con azúcar"
       },
       {
-        "name": "ralladura y zumo de 2 limas",
-        "quantity": null,
-        "unit": null
+        "name": "ralladura y zumo de lima",
+        "quantity": 2,
+        "unit": "limas",
+        "familyQuantity": 2.0
       },
       {
-        "name": "chile solo adultos",
+        "name": "chile",
         "quantity": null,
         "unit": null,
+        "preparation": "solo para adultos",
         "optional": true
       },
       {
@@ -21051,6 +21087,7 @@ const recipes = [
         "name": "yogur natural con 500 g frutos rojos y nueces molidas",
         "quantity": null,
         "unit": null,
+        "preparation": "con 500 g de frutos rojos y nueces molidas",
         "section": "Para acompañar"
       },
       {
@@ -21060,7 +21097,7 @@ const recipes = [
         "section": "Para acompañar"
       },
       {
-        "name": "+ queso fresco batido",
+        "name": "queso fresco batido",
         "quantity": null,
         "unit": null,
         "section": "Adultos"
@@ -21277,9 +21314,10 @@ const recipes = [
         "familyQuantity": 3
       },
       {
-        "name": "zumo de 2 limones",
-        "quantity": null,
-        "unit": null
+        "name": "zumo de limón",
+        "quantity": 2,
+        "unit": "limones",
+        "familyQuantity": 2.0
       },
       {
         "name": "perejil",
@@ -21394,9 +21432,11 @@ const recipes = [
         "unit": null
       },
       {
-        "name": "Chile en copos solo para los adultos",
+        "name": "Chile en copos",
         "quantity": null,
-        "unit": null
+        "unit": null,
+        "preparation": "solo para adultos",
+        "optional": true
       },
       {
         "name": "patata cocida",
@@ -21596,9 +21636,10 @@ const recipes = [
         "preparation": "rallado"
       },
       {
-        "name": "ralladura de 2 limones",
-        "quantity": null,
-        "unit": null
+        "name": "ralladura de limón",
+        "quantity": 2,
+        "unit": "limones",
+        "familyQuantity": 2.0
       },
       {
         "name": "puerros finos",
@@ -21730,9 +21771,10 @@ const recipes = [
         "familyQuantity": 2
       },
       {
-        "name": "Chile en copos solo adultos",
+        "name": "Chile en copos",
         "quantity": null,
         "unit": null,
+        "preparation": "solo para adultos",
         "optional": true
       },
       {
@@ -22424,9 +22466,11 @@ const recipes = [
         "unit": null
       },
       {
-        "name": "Arroz 600 g en seco",
-        "quantity": null,
-        "unit": null
+        "name": "arroz",
+        "quantity": 600,
+        "unit": "g",
+        "familyQuantity": 600,
+        "preparation": "en seco"
       }
     ],
     "steps": [
@@ -22623,10 +22667,18 @@ const recipes = [
         "preparation": "en rodajas finas"
       },
       {
-        "name": "Arroz y 2 brócolis al vapor",
-        "quantity": null,
-        "unit": null,
-        "preparation": "500 g en seco"
+        "name": "arroz",
+        "quantity": 500,
+        "unit": "g",
+        "familyQuantity": 500,
+        "preparation": "en seco"
+      },
+      {
+        "name": "brócolis",
+        "quantity": 2,
+        "unit": "unidad",
+        "familyQuantity": 2.0,
+        "preparation": "al vapor"
       }
     ],
     "steps": [
@@ -23100,9 +23152,10 @@ const recipes = [
         "familyQuantity": 300
       },
       {
-        "name": "zumo de 2 limones",
-        "quantity": null,
-        "unit": null
+        "name": "zumo de limón",
+        "quantity": 2,
+        "unit": "limones",
+        "familyQuantity": 2.0
       },
       {
         "name": "perejil",
@@ -23115,9 +23168,10 @@ const recipes = [
         "unit": null
       },
       {
-        "name": "cayena solo en los platos de adultos",
+        "name": "cayena",
         "quantity": null,
         "unit": null,
+        "preparation": "solo para adultos",
         "optional": true
       },
       {
@@ -23256,9 +23310,11 @@ const recipes = [
         "preparation": "400 g en seco"
       },
       {
-        "name": "revuelto de 6 huevos",
-        "quantity": null,
-        "unit": null,
+        "name": "huevos",
+        "quantity": 6,
+        "unit": "unidad",
+        "familyQuantity": 6.0,
+        "preparation": "revuelto",
         "section": "Adultos"
       }
     ],
@@ -23704,9 +23760,10 @@ const recipes = [
         "unit": null
       },
       {
-        "name": "chile en polvo puro solo en los platos de adultos",
+        "name": "chile en polvo puro",
         "quantity": null,
         "unit": null,
+        "preparation": "solo para adultos",
         "optional": true
       },
       {
@@ -24448,9 +24505,10 @@ const recipes = [
         "familyQuantity": 5
       },
       {
-        "name": "zumo de 1 limón",
-        "quantity": null,
-        "unit": null
+        "name": "zumo de limón",
+        "quantity": 1,
+        "unit": "limón",
+        "familyQuantity": 1.0
       },
       {
         "name": "pimentón",
@@ -24537,9 +24595,11 @@ const recipes = [
         "familyQuantity": 8
       },
       {
-        "name": "zumo de 1 limón y ralladura de ½",
-        "quantity": null,
-        "unit": null
+        "name": "zumo de limón",
+        "quantity": 1,
+        "unit": "limón",
+        "familyQuantity": 1.0,
+        "preparation": "y ralladura de ½ limón"
       },
       {
         "name": "sal",
@@ -24666,9 +24726,11 @@ const recipes = [
         "unit": null
       },
       {
-        "name": "copos de chile solo para adultos",
+        "name": "copos de chile",
         "quantity": null,
-        "unit": null
+        "unit": null,
+        "preparation": "solo para adultos",
+        "optional": true
       },
       {
         "name": "patata cocida",
@@ -25910,9 +25972,11 @@ const recipes = [
         "unit": null
       },
       {
-        "name": "semillas de calabaza para adultos",
+        "name": "semillas de calabaza",
         "quantity": null,
-        "unit": null
+        "unit": null,
+        "preparation": "solo para adultos",
+        "optional": true
       }
     ],
     "steps": [
@@ -26044,9 +26108,10 @@ const recipes = [
         "familyQuantity": 1
       },
       {
-        "name": "zumo de 1/2 limón",
-        "quantity": null,
-        "unit": null
+        "name": "zumo de limón",
+        "quantity": 0.5,
+        "unit": "limón",
+        "familyQuantity": 0.5
       },
       {
         "name": "ajo",
@@ -26099,9 +26164,248 @@ function formatQty(n) {
   return (Math.round(n * 10) / 10).toString();
 }
 
+const UNIT_PLURALS = { "limón": "limones", "unidad": "unidades" };
 function qtyText(q, unit) {
   const t = formatQty(q);
-  return t ? (t + (unit ? " " + unit : "")).trim() : "";
+  if (!t) return "";
+  let u = unit || "";
+  if (u && Math.abs(q) > 1 && UNIT_PLURALS[u]) u = UNIT_PLURALS[u];
+  if (u === "unidades" && Math.abs(q) <= 1) u = "unidad";
+  return (t + (u ? " " + u : "")).trim();
+}
+
+// ---------- Mi familia (perfil guardado solo en este navegador) ----------
+const FAMILY_KEY = "crossnutrition-familia";
+const FAMILY_DEFAULT_FACTORS = { adult: 1, child: 0.75, large: 1.5 };
+
+function loadFamily() {
+  try {
+    const p = JSON.parse(localStorage.getItem(FAMILY_KEY) || "null");
+    if (!p || typeof p !== "object") return null;
+    const n = v => Math.max(0, Math.min(20, parseInt(v, 10) || 0));
+    const f = (v, d) => { v = parseFloat(String(v).replace(",", ".")); return (isNaN(v) || v <= 0) ? d : Math.min(5, v); };
+    const prof = {
+      adults: n(p.adults), children: n(p.children), large: n(p.large),
+      adultFactor: f(p.adultFactor, FAMILY_DEFAULT_FACTORS.adult),
+      childFactor: f(p.childFactor, FAMILY_DEFAULT_FACTORS.child),
+      largeFactor: f(p.largeFactor, FAMILY_DEFAULT_FACTORS.large),
+      mode: p.mode === "manual" ? "manual" : "family"
+    };
+    prof.large = Math.min(prof.large, prof.adults + prof.children);
+    return (prof.adults + prof.children) > 0 ? prof : null;
+  } catch (e) { return null; }
+}
+let familyProfile = loadFamily();
+let familyDraft = null;
+
+function familySplit(p) {
+  const large = Math.min(p.large || 0, p.adults + p.children);
+  const largeAdults = Math.min(large, p.adults);
+  const largeChildren = large - largeAdults;
+  return { largeAdults, largeChildren, normalAdults: p.adults - largeAdults, normalChildren: p.children - largeChildren };
+}
+function familyRations(p) {
+  if (!p) return 0;
+  const s = familySplit(p);
+  return s.normalAdults * p.adultFactor + s.largeAdults * p.adultFactor * p.largeFactor
+       + s.normalChildren * p.childFactor + s.largeChildren * p.childFactor * p.largeFactor;
+}
+function familyPeople(p) { return p ? p.adults + p.children : 0; }
+function roundQ(x) { return Math.round(x * 100) / 100; }
+function fmtRations(x) { return formatQty(roundQ(x)); }
+
+function servingsLabel() {
+  if (familyProfile && familyProfile.mode !== "manual") return `Mi familia (${familyPeople(familyProfile)} personas ≈ ${fmtRations(currentPeople)} raciones)`;
+  return `Para ${fmtRations(currentPeople)} personas`;
+}
+
+function currentScale() {
+  const r = currentRecipe;
+  const base = r.baseServings || 1;
+  return currentPeople / base;
+}
+
+function servingsControlHtml() {
+  const p = familyProfile;
+  if (!p) {
+    return `
+    <div class="servings">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span>Personas</span>
+        <div>
+          <button onclick="changePeople(-1)">−</button>
+          <span style="margin:0 16px;font-size:1.3rem;font-weight:600">${fmtRations(currentPeople)}</span>
+          <button onclick="changePeople(1)">+</button>
+        </div>
+      </div>
+      <button class="fam-link" onclick="openFamilyModal()">👨‍👩‍👧‍👦 Configurar «Mi familia»</button>
+    </div>`;
+  }
+  const eq = familyRations(p);
+  const famMode = p.mode !== "manual";
+  return `
+    <div class="mode-toggle">
+      <button class="mode-btn ${famMode ? 'active' : ''}" onclick="setServingsMode('family')">Mi familia (${fmtRations(eq)})</button>
+      <button class="mode-btn ${famMode ? '' : 'active'}" onclick="setServingsMode('manual')">Manual</button>
+    </div>
+    <div class="servings" style="margin-top:8px">
+      ${famMode ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span>Mi familia: ${familyPeople(p)} personas</span>
+        <span style="font-size:1.2rem;font-weight:600;white-space:nowrap">≈ ${fmtRations(eq)} raciones</span>
+      </div>
+      <div class="fam-summary">${familyBreakdown(p)}</div>` : `
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span>Personas</span>
+        <div>
+          <button onclick="changePeople(-1)">−</button>
+          <span style="margin:0 16px;font-size:1.3rem;font-weight:600">${fmtRations(currentPeople)}</span>
+          <button onclick="changePeople(1)">+</button>
+        </div>
+      </div>`}
+      <button class="fam-link" onclick="openFamilyModal()">Editar «Mi familia»</button>
+    </div>`;
+}
+
+function familyBreakdown(p) {
+  const s = familySplit(p);
+  const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const parts = [];
+  if (s.normalAdults > 0) parts.push(`${pl(s.normalAdults, 'adulto', 'adultos')} × ${fmtRations(p.adultFactor)}`);
+  if (s.largeAdults > 0) parts.push(`${pl(s.largeAdults, 'adulto', 'adultos')} con ración grande × ${fmtRations(roundQ(p.adultFactor * p.largeFactor))}`);
+  if (s.normalChildren > 0) parts.push(`${pl(s.normalChildren, 'niño', 'niños')} × ${fmtRations(p.childFactor)}`);
+  if (s.largeChildren > 0) parts.push(`${pl(s.largeChildren, 'niño', 'niños')} con ración grande × ${fmtRations(roundQ(p.childFactor * p.largeFactor))}`);
+  return parts.join(" + ") + ` = ${fmtRations(familyRations(p))} raciones estándar`;
+}
+
+function setServingsMode(mode) {
+  if (!familyProfile) return;
+  familyProfile.mode = mode === "manual" ? "manual" : "family";
+  localStorage.setItem(FAMILY_KEY, JSON.stringify(familyProfile));
+  if (familyProfile.mode === "family") currentPeople = familyRations(familyProfile);
+  else currentPeople = currentRecipe.baseServings;
+  renderDetail();
+}
+
+function openFamilyModal() {
+  const p = familyProfile;
+  familyDraft = p ? { ...p } : { adults: 2, children: 0, large: 0, ...{ adultFactor: 1, childFactor: 0.75, largeFactor: 1.5 }, mode: "family" };
+  renderFamilyModal();
+}
+function closeFamilyModal() {
+  const el = document.getElementById("familyModal");
+  if (el) el.remove();
+  familyDraft = null;
+}
+function draftStep(key, delta) {
+  readFamilyInputs();
+  familyDraft[key] = Math.max(0, Math.min(20, familyDraft[key] + delta));
+  if (familyDraft.large > familyDraft.adults + familyDraft.children) familyDraft.large = familyDraft.adults + familyDraft.children;
+  renderFamilyModal();
+}
+function readFamilyInputs() {
+  ["adultFactor", "childFactor", "largeFactor"].forEach(k => {
+    const el = document.getElementById("fam-" + k);
+    if (el) { const v = parseFloat(el.value.replace(",", ".")); if (!isNaN(v) && v > 0) familyDraft[k] = Math.min(5, v); }
+  });
+}
+function updateDraftPreview() {
+  readFamilyInputs();
+  const el = document.getElementById("fam-preview");
+  if (el) el.textContent = familyPreviewText(familyDraft);
+}
+function familyPreviewText(p) {
+  if (p.adults + p.children === 0) return "Indica cuántos adultos y niños sois.";
+  return `${familyPeople(p)} personas ≈ ${fmtRations(familyRations(p))} raciones estándar`;
+}
+function renderFamilyModal() {
+  closeFamilyModalKeepDraft();
+  const d = familyDraft;
+  const row = (label, small, key) => `
+    <div class="fam-row"><label>${label}${small ? `<small>${small}</small>` : ""}</label>
+      <div class="fam-stepper">
+        <button onclick="draftStep('${key}',-1)">−</button><span>${d[key]}</span><button onclick="draftStep('${key}',1)">+</button>
+      </div></div>`;
+  const frow = (label, small, key) => `
+    <div class="fam-row"><label>${label}${small ? `<small>${small}</small>` : ""}</label>
+      <input id="fam-${key}" type="text" inputmode="decimal" value="${String(d[key]).replace('.', ',')}" oninput="updateDraftPreview()"></div>`;
+  document.body.insertAdjacentHTML("beforeend", `
+  <div class="modal-overlay" id="familyModal" onclick="if(event.target===this)closeFamilyModal()">
+    <div class="modal">
+      <h3>Mi familia</h3>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-top:0">Se guarda solo en este navegador. Las recetas se abrirán ajustadas a vuestras raciones.</p>
+      ${row("Adultos", "", "adults")}
+      ${row("Niños", "", "children")}
+      ${row("Personas con ración grande", "primero los adultos; si son más, también niños", "large")}
+      <h4 style="margin:16px 0 4px;font-size:0.95rem">Tamaño de ración (raciones estándar)</h4>
+      ${frow("Adulto", "por defecto 1", "adultFactor")}
+      ${frow("Niño", "por defecto 0,75", "childFactor")}
+      ${frow("Ración grande", "multiplica la ración de adulto; por defecto ×1,5", "largeFactor")}
+      <div class="fam-summary" id="fam-preview" style="margin-top:12px;font-size:0.95rem">${familyPreviewText(d)}</div>
+      <div class="fam-actions">
+        <button class="btn-primary" onclick="saveFamily()">Guardar</button>
+        <button class="btn-secondary" onclick="closeFamilyModal()">Cancelar</button>
+        ${familyProfile ? `<button class="btn-danger" onclick="deleteFamily()">Borrar perfil</button>` : ""}
+      </div>
+    </div>
+  </div>`);
+}
+function closeFamilyModalKeepDraft() {
+  const el = document.getElementById("familyModal");
+  if (el) el.remove();
+}
+function saveFamily() {
+  readFamilyInputs();
+  const d = familyDraft;
+  if (!d || d.adults + d.children === 0) { alert("Indica al menos un adulto o un niño."); return; }
+  d.large = Math.min(d.large, d.adults + d.children);
+  d.mode = "family";
+  familyProfile = { ...d };
+  localStorage.setItem(FAMILY_KEY, JSON.stringify(familyProfile));
+  closeFamilyModal();
+  if (currentRecipe && document.getElementById("detailView").classList.contains("active")) {
+    currentPeople = familyRations(familyProfile);
+    renderDetail();
+  } else renderList(currentFilter);
+}
+function deleteFamily() {
+  localStorage.removeItem(FAMILY_KEY);
+  familyProfile = null;
+  closeFamilyModal();
+  if (currentRecipe && document.getElementById("detailView").classList.contains("active")) {
+    currentPeople = currentRecipe.baseServings;
+    renderDetail();
+  } else renderList(currentFilter);
+}
+
+// ---------- Aviso de capacidad del vaso Thermomix TM5 (estimación) ----------
+const TM5_BOWL_ML = 2200;
+const LIQUID_RE = /\b(agua|caldo|fumet|leche|nata|vino|cerveza|zumo|jugo|bebida|tomate triturado|tomate natural|tomate frito|salsa de tomate|aceite|AOVE)\b/i;
+const SIDE_SECTION_RE = /acompañ|postre|montaje|aparte|adultos|niños/i;
+function ingredientMl(i, factor) {
+  if (i.quantity === null || i.quantity === undefined) return 0;
+  const u = (i.unit || "").toLowerCase();
+  if (u === "g" || u === "ml") return i.quantity * factor;
+  if (u === "kg" || u === "l") return i.quantity * factor * 1000;
+  return 0;
+}
+function estimateBowlMl(r, factor) {
+  let liquid = 0, solid = 0;
+  r.ingredients.forEach(i => {
+    const ml = ingredientMl(i, factor);
+    if (!ml) return;
+    if (/sal gorda/i.test(i.name) && ml >= 500) return;          // costra de sal (va fuera del vaso)
+    if (i.section && SIDE_SECTION_RE.test(i.section)) return;     // acompañamientos
+    if (LIQUID_RE.test(i.name)) liquid += ml; else solid += ml;
+  });
+  return liquid + 0.6 * solid;
+}
+function tmWarningHtml(r, factor) {
+  if (!r.isThermomix) return "";
+  const est = estimateBowlMl(r, factor);
+  if (est <= TM5_BOWL_ML) return "";
+  const batches = Math.ceil(est / TM5_BOWL_ML);
+  return `<div class="tm-warning">⚠️ <strong>Estimación:</strong> con estas cantidades el contenido del vaso podría superar los 2,2 L de la Thermomix TM5 (≈ ${(est / 1000).toFixed(1).replace('.', ',')} L estimados). Quizá convenga cocinarlo en ${batches === 2 ? 'dos tandas' : batches + ' tandas'}.</div>`;
 }
 
 function prepText(p) {
@@ -26240,6 +26544,7 @@ function renderList(filter = "") {
     <div style="background:#1a2332;border:1px solid #334155;border-radius:16px;padding:12px;margin-bottom:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <button class="shop-btn" style="margin:0;flex:1;min-width:120px" onclick="showMenuCreator()">Crear menú</button>
       <button class="shop-btn" style="margin:0;flex:1;min-width:120px;background:#334155" onclick="showJuanMenu()">Menú de Juan</button>
+      <button class="shop-btn" style="margin:0;flex:1;min-width:120px;background:#334155" onclick="openFamilyModal()">${familyProfile ? `👨‍👩‍👧‍👦 Mi familia (${fmtRations(familyRations(familyProfile))})` : '👨‍👩‍👧‍👦 Mi familia'}</button>
       <span style="font-size:0.85rem;color:var(--text-secondary);margin:0 8px">${currentCategories.has('Todas') ? '' : [...currentCategories].join(', ')}</span>
       <button onclick="toggleCategoryFilter()" style="background:#1e293b;border:1px solid #475569;color:white;width:46px;height:46px;border-radius:12px;font-size:1.5rem;cursor:pointer">🔽</button>
       <button onclick="toggleSort()" style="background:#1e293b;border:1px solid #475569;color:white;width:46px;height:46px;border-radius:12px;font-size:1.5rem;cursor:pointer">↕️</button>
@@ -26286,7 +26591,7 @@ function renderList(filter = "") {
 
 function showDetail(id) {
   currentRecipe = recipes.find(r => r.id === id);
-  currentPeople = currentRecipe.baseServings;
+  currentPeople = (familyProfile && familyProfile.mode !== "manual") ? familyRations(familyProfile) : currentRecipe.baseServings;
   document.getElementById("listView").classList.add("hidden");
   document.getElementById("detailView").classList.add("active");
   renderDetail();
@@ -26300,13 +26605,17 @@ function showList() {
 }
 
 function changePeople(delta) {
-  currentPeople = Math.max(1, Math.min(20, currentPeople + delta));
+  if (familyProfile && familyProfile.mode !== "manual") {
+    familyProfile.mode = "manual";
+    localStorage.setItem(FAMILY_KEY, JSON.stringify(familyProfile));
+  }
+  currentPeople = Math.max(0.5, Math.min(30, Math.round((currentPeople + delta) * 2) / 2));
   renderDetail();
 }
 
 function renderDetail() {
   const r = currentRecipe;
-  const factor = currentPeople / r.baseServings;
+  const factor = currentScale();
 
   document.getElementById("detailView").innerHTML = `
     <button class="back-btn" onclick="showList()">← Volver</button>
@@ -26318,14 +26627,8 @@ function renderDetail() {
       <span>·</span>
       <span>Base: ${r.baseServings} raciones</span>
     </div>
-    <div class="servings">
-      <span>Personas</span>
-      <div>
-        <button onclick="changePeople(-1)">−</button>
-        <span style="margin:0 16px;font-size:1.3rem;font-weight:600">${currentPeople}</span>
-        <button onclick="changePeople(1)">+</button>
-      </div>
-    </div>
+    ${servingsControlHtml()}
+    ${tmWarningHtml(r, factor)}
     <h3>Ingredientes</h3>
     ${ingredientsHtml(r, factor)}
     <h3>Preparación</h3>
@@ -26355,13 +26658,13 @@ function renderDetail() {
 
 function showShopping() {
   const r = currentRecipe;
-  const factor = currentPeople / r.baseServings;
+  const factor = currentScale();
   const scaled = r.ingredients.map(i => ({ ...i, quantity: (i.quantity === null || i.quantity === undefined) ? null : i.quantity * factor }));
 
   document.getElementById("detailView").innerHTML = `
     <button class="back-btn" onclick="renderDetail()">← Volver a la receta</button>
     <h2 style="margin-bottom:16px">Lista de la compra</h2>
-    <p style="color:var(--text-secondary);margin-bottom:16px">Para ${currentPeople} personas · Toca para marcar</p>
+    <p style="color:var(--text-secondary);margin-bottom:16px">${servingsLabel()} · Toca para marcar</p>
     ${scaled.map((i, idx) => {
       const key = i.name + idx;
       const isChecked = checkedItems.has(key);
@@ -26390,7 +26693,7 @@ function showCombinedShopping() {
   const aggregated = {};
   selectedRecipes.forEach(id => {
     const recipe = recipes.find(r => r.id === id);
-    const factor = currentPeople / recipe.baseServings;
+    const factor = (familyProfile && familyProfile.mode !== "manual" ? familyRations(familyProfile) : currentPeople) / (recipe.baseServings || 1);
     recipe.ingredients.forEach(ing => {
       const key = ing.name.toLowerCase();
       if (!aggregated[key]) aggregated[key] = { name: ing.name, quantity: null, unit: ing.unit };
@@ -26409,7 +26712,7 @@ function showCombinedShopping() {
   document.getElementById("detailView").innerHTML = `
     <button class="back-btn" onclick="showList()">← Volver</button>
     <h2 style="margin-bottom:8px">Lista de la compra combinada</h2>
-    <p style="color:var(--text-secondary);margin-bottom:16px">${selectedRecipes.size} recetas · ${currentPeople} personas · Toca para marcar</p>
+    <p style="color:var(--text-secondary);margin-bottom:16px">${selectedRecipes.size} recetas · ${(familyProfile && familyProfile.mode !== "manual") ? servingsLabel() : "Para " + fmtRations(currentPeople) + " personas"} · Toca para marcar</p>
     ${list.map((i, idx) => {
       const key = i.name + idx;
       const isChecked = checkedItems.has(key);
@@ -26555,6 +26858,7 @@ function showJuanMenu() {
   `;
 }
 
+if (familyProfile && familyProfile.mode !== "manual") currentPeople = familyRations(familyProfile);
 renderList();
 </script>
 </body>
