@@ -328,6 +328,30 @@
     justify-content: center;
   }
 
+  /* Menú de Juan y lista combinada */
+  .jm-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .jm-week-label { color: var(--text-secondary); font-size: 0.9rem; }
+  .jm-week { flex: 1; width: auto; }
+  .jm-status { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.9rem; }
+  .jm-clear { background: none; border: 1px solid #475569; color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; cursor: pointer; }
+  .jm-hint { color: var(--text-secondary); font-size: 0.82rem; margin: 4px 0 14px; }
+  .jm-day { padding: 12px; }
+  .jm-day-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .jm-day-head h3 { margin: 0; }
+  .jm-date { color: var(--text-secondary); font-weight: 400; font-size: 0.85rem; }
+  .jm-day-btn { background: #334155; color: white; border: 1px solid #475569; border-radius: 10px; padding: 8px 14px; font-size: 0.9rem; cursor: pointer; min-height: 40px; }
+  .jm-day-btn.checked { background: var(--green); border-color: var(--green); }
+  .jm-meal { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--border); }
+  .jm-meal.selected .jm-meal-title { color: #93c5fd; }
+  .jm-meal-main { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; }
+  .jm-thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: var(--bg); }
+  .jm-meal-text { min-width: 0; }
+  .jm-meal-type { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+  .jm-meal-title { font-weight: 600; font-size: 0.98rem; line-height: 1.25; }
+  .jm-check { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--border); background: var(--bg); color: white; font-size: 1.2rem; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+  .jm-check.checked { background: var(--accent); border-color: var(--accent); }
+  .cs-count { color: var(--text-secondary); font-size: 0.75rem; margin-left: 4px; }
+  .ingredient { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -34290,11 +34314,78 @@ const recipes = [
   }
 ];
 
+
+// ---------- Menú de Juan (menús semanales) ----------
+// Semanas ordenadas de la más reciente a la más antigua: la rutina de los domingos
+// añade la semana nueva ARRIBA del array. Cada plato apunta por recipeId a recipes.
+// meal: "brunch" | "comida" | "cena".
+const juanMenus = [
+  {
+    id: "2026-12-28",
+    label: "Semana del 28 dic – 3 ene",
+    days: [
+      { day: "Lunes", date: "28/12", meals: [ { meal: "comida", recipeId: 276 }, { meal: "cena", recipeId: 277 } ] },
+      { day: "Martes", date: "29/12", meals: [ { meal: "comida", recipeId: 278 }, { meal: "cena", recipeId: 279 } ] },
+      { day: "Miércoles", date: "30/12", meals: [ { meal: "comida", recipeId: 280 }, { meal: "cena", recipeId: 281 } ] },
+      { day: "Jueves", date: "31/12", meals: [ { meal: "comida", recipeId: 282 }, { meal: "cena", recipeId: 283 } ] },
+      { day: "Viernes", date: "1/1", meals: [ { meal: "brunch", recipeId: 290 }, { meal: "comida", recipeId: 284 }, { meal: "cena", recipeId: 285 } ] },
+      { day: "Sábado", date: "2/1", meals: [ { meal: "brunch", recipeId: 291 }, { meal: "comida", recipeId: 286 }, { meal: "cena", recipeId: 287 } ] },
+      { day: "Domingo", date: "3/1", meals: [ { meal: "brunch", recipeId: 292 }, { meal: "comida", recipeId: 288 }, { meal: "cena", recipeId: 289 } ] }
+    ]
+  },
+  {
+    id: "2026-12-21",
+    label: "Semana del 21 – 27 dic",
+    days: [
+      { day: "Lunes", date: "21/12", meals: [ { meal: "comida", recipeId: 258 }, { meal: "cena", recipeId: 259 } ] },
+      { day: "Martes", date: "22/12", meals: [ { meal: "comida", recipeId: 260 }, { meal: "cena", recipeId: 261 } ] },
+      { day: "Miércoles", date: "23/12", meals: [ { meal: "comida", recipeId: 262 }, { meal: "cena", recipeId: 263 } ] },
+      { day: "Jueves", date: "24/12", meals: [ { meal: "brunch", recipeId: 272 }, { meal: "comida", recipeId: 264 }, { meal: "cena", recipeId: 265 } ] },
+      { day: "Viernes", date: "25/12", meals: [ { meal: "brunch", recipeId: 273 }, { meal: "comida", recipeId: 266 }, { meal: "cena", recipeId: 267 } ] },
+      { day: "Sábado", date: "26/12", meals: [ { meal: "brunch", recipeId: 274 }, { meal: "comida", recipeId: 268 }, { meal: "cena", recipeId: 269 } ] },
+      { day: "Domingo", date: "27/12", meals: [ { meal: "brunch", recipeId: 275 }, { meal: "comida", recipeId: 270 }, { meal: "cena", recipeId: 271 } ] }
+    ]
+  },
+  {
+    id: "2026-12-14",
+    label: "Semana del 14 – 20 dic",
+    days: [
+      { day: "Lunes", date: "14/12", meals: [ { meal: "comida", recipeId: 243 }, { meal: "cena", recipeId: 244 } ] },
+      { day: "Martes", date: "15/12", meals: [ { meal: "comida", recipeId: 245 }, { meal: "cena", recipeId: 246 } ] },
+      { day: "Miércoles", date: "16/12", meals: [ { meal: "comida", recipeId: 247 }, { meal: "cena", recipeId: 248 } ] },
+      { day: "Jueves", date: "17/12", meals: [ { meal: "comida", recipeId: 249 }, { meal: "cena", recipeId: 250 } ] },
+      { day: "Viernes", date: "18/12", meals: [ { meal: "comida", recipeId: 251 }, { meal: "cena", recipeId: 252 } ] },
+      { day: "Sábado", date: "19/12", meals: [ { meal: "brunch", recipeId: 193 }, { meal: "comida", recipeId: 253 }, { meal: "cena", recipeId: 254 } ] },
+      { day: "Domingo", date: "20/12", meals: [ { meal: "brunch", recipeId: 257 }, { meal: "comida", recipeId: 255 }, { meal: "cena", recipeId: 256 } ] }
+    ]
+  },
+  {
+    id: "2026-12-07",
+    label: "Semana del 7 – 13 dic",
+    days: [
+      { day: "Lunes", date: "7/12", meals: [ { meal: "brunch", recipeId: 239 }, { meal: "comida", recipeId: 225 }, { meal: "cena", recipeId: 226 } ] },
+      { day: "Martes", date: "8/12", meals: [ { meal: "brunch", recipeId: 240 }, { meal: "comida", recipeId: 227 }, { meal: "cena", recipeId: 228 } ] },
+      { day: "Miércoles", date: "9/12", meals: [ { meal: "comida", recipeId: 229 }, { meal: "cena", recipeId: 230 } ] },
+      { day: "Jueves", date: "10/12", meals: [ { meal: "comida", recipeId: 231 }, { meal: "cena", recipeId: 232 } ] },
+      { day: "Viernes", date: "11/12", meals: [ { meal: "comida", recipeId: 233 }, { meal: "cena", recipeId: 234 } ] },
+      { day: "Sábado", date: "12/12", meals: [ { meal: "brunch", recipeId: 241 }, { meal: "comida", recipeId: 235 }, { meal: "cena", recipeId: 236 } ] },
+      { day: "Domingo", date: "13/12", meals: [ { meal: "brunch", recipeId: 242 }, { meal: "comida", recipeId: 237 }, { meal: "cena", recipeId: 238 } ] }
+    ]
+  }
+];
+
 const categories = ["Pescado", "Carne blanca", "Carne roja", "Legumbres", "Otros"];
 let currentPeople = 4;
 let currentRecipe = null;
 let checkedItems = new Set();
-let selectedRecipes = new Set();
+const SELECTED_KEY = "crossnutrition-compra-seleccion";
+function loadSelected() {
+  try { const a = JSON.parse(localStorage.getItem(SELECTED_KEY) || "[]"); return new Set(Array.isArray(a) ? a : []); } catch (e) { return new Set(); }
+}
+let selectedRecipes = loadSelected();
+function saveSelected() {
+  try { localStorage.setItem(SELECTED_KEY, JSON.stringify([...selectedRecipes])); } catch (e) {}
+}
 
 function formatQty(n) {
   if (n === null || n === undefined || isNaN(n)) return "";
@@ -34618,6 +34709,7 @@ function updateFloatingButton() {
 function toggleSelect(id) {
   if (selectedRecipes.has(id)) selectedRecipes.delete(id);
   else selectedRecipes.add(id);
+  saveSelected();
   renderList();
   updateFloatingButton();
 }
@@ -34756,7 +34848,9 @@ function renderList(filter = "") {
   `;
 }
 
-function showDetail(id) {
+function showDetail(id, from) {
+  lastView = from === "juanMenu" ? "juanMenu" : "list";
+  currentView = "detail";
   currentRecipe = recipes.find(r => r.id === id);
   currentPeople = (familyProfile && familyProfile.mode !== "manual") ? familyRations(familyProfile) : currentRecipe.baseServings;
   document.getElementById("listView").classList.add("hidden");
@@ -34765,6 +34859,8 @@ function showDetail(id) {
 }
 
 function showList() {
+  currentView = "list";
+  lastView = "list";
   document.getElementById("listView").classList.remove("hidden");
   document.getElementById("detailView").classList.remove("active");
   updateFloatingButton();
@@ -34785,7 +34881,7 @@ function renderDetail() {
   const factor = currentScale();
 
   document.getElementById("detailView").innerHTML = `
-    <button class="back-btn" onclick="showList()">← Volver</button>
+    <button class="back-btn" onclick="goBackFromDetail()">← Volver</button>
     ${r.image ? `<img src="${r.image}" alt="${r.title}" class="detail-image">` : ''}
     <h2 style="font-size:1.4rem;margin-bottom:8px">${r.title}</h2>
     <div class="meta" style="margin-bottom:16px">
@@ -34824,6 +34920,7 @@ function renderDetail() {
 }
 
 function showShopping() {
+  currentView = "shopping";
   const r = currentRecipe;
   const factor = currentScale();
   const scaled = r.ingredients.map(i => ({ ...i, quantity: scaledQty(i, factor) }));
@@ -34855,48 +34952,8 @@ function toggleItem(key) {
   else if (currentRecipe) showShopping();
 }
 
-function showCombinedShopping() {
-  if (selectedRecipes.size === 0) return;
-  const aggregated = {};
-  selectedRecipes.forEach(id => {
-    const recipe = recipes.find(r => r.id === id);
-    const factor = (familyProfile && familyProfile.mode !== "manual" ? familyRations(familyProfile) : currentPeople) / (recipe.baseServings || 1);
-    recipe.ingredients.forEach(ing => {
-      const key = ing.name.toLowerCase();
-      if (!aggregated[key]) aggregated[key] = { name: ing.name, quantity: null, unit: ing.unit };
-      if (ing.quantity !== null && ing.quantity !== undefined) {
-        aggregated[key].quantity = (aggregated[key].quantity || 0) + (ing.noScale ? ing.quantity : ing.quantity * factor);
-        if (!aggregated[key].unit) aggregated[key].unit = ing.unit;
-      }
-    });
-  });
-  const list = Object.values(aggregated);
-
-  document.getElementById("listView").classList.add("hidden");
-  document.getElementById("detailView").classList.add("active");
-  document.getElementById("floatingShop").classList.remove("show");
-
-  document.getElementById("detailView").innerHTML = `
-    <button class="back-btn" onclick="showList()">← Volver</button>
-    <h2 style="margin-bottom:8px">Lista de la compra combinada</h2>
-    <p style="color:var(--text-secondary);margin-bottom:16px">${selectedRecipes.size} recetas · ${(familyProfile && familyProfile.mode !== "manual") ? servingsLabel() : "Para " + fmtRations(currentPeople) + " personas"} · Toca para marcar</p>
-    ${list.map((i, idx) => {
-      const key = i.name + idx;
-      const isChecked = checkedItems.has(key);
-      return `
-        <div class="ingredient ${isChecked ? 'checked' : ''}" onclick="toggleItem('${key}')">
-          <div class="ingredient-row">
-            <div class="checkbox ${isChecked ? 'checked' : ''}"></div>
-            <span>${i.name}</span>
-            <span style="margin-left:auto">${qtyText(i.quantity === null ? null : (i.noScale ? i.quantity : kitchenRound(i.quantity, i.unit)), i.unit)}</span>
-          </div>
-        </div>
-      `;
-    }).join("")}
-  `;
-}
-
 function showMenuCreator() {
+  currentView = "other";
   document.getElementById("listView").classList.add("hidden");
   document.getElementById("detailView").classList.add("active");
   document.getElementById("detailView").innerHTML = `
@@ -35012,21 +35069,305 @@ function generateMenu(days, totalMeals) {
   document.getElementById("menuResult").innerHTML = html;
 }
 
-function showJuanMenu() {
+// Vista actual: "list", "juanMenu", "detail", "combined", "other"
+let currentView = "list";
+// Desde dónde se abrió la ficha o la lista combinada: "list" o "juanMenu"
+let lastView = "list";
+let currentJuanWeek = juanMenus.length ? juanMenus[0].id : null;
+let juanScroll = 0;
+let combinedReturn = "list";
+
+function escHtml(s) {
+  return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function getJuanWeek(id) {
+  return juanMenus.find(w => w.id === id) || juanMenus[0] || null;
+}
+function juanMealIds(day) {
+  return day.meals.map(m => m.recipeId).filter(id => recipes.some(r => r.id === id));
+}
+
+function showJuanMenu(weekId) {
+  if (!juanMenus.length) return;
+  const keepScroll = currentView === "juanMenu" && (!weekId || weekId === currentJuanWeek);
+  const y = keepScroll ? window.scrollY : (currentView === "detail" && lastView === "juanMenu" ? juanScroll : 0);
+  if (weekId) currentJuanWeek = weekId;
+  const week = getJuanWeek(currentJuanWeek);
+  currentJuanWeek = week.id;
+  currentView = "juanMenu";
+  lastView = "juanMenu";
   document.getElementById("listView").classList.add("hidden");
   document.getElementById("detailView").classList.add("active");
+
+  const nSel = selectedRecipes.size;
+  const mealLabel = { brunch: "Brunch", comida: "Comida", cena: "Cena" };
+  const mealIcon = { brunch: "🍳", comida: "☀️", cena: "🌙" };
+
+  const daysHtml = week.days.map((d, di) => {
+    const ids = juanMealIds(d);
+    const allSel = ids.length > 0 && ids.every(id => selectedRecipes.has(id));
+    const rows = d.meals.map(m => {
+      const r = recipes.find(x => x.id === m.recipeId);
+      if (!r) return "";
+      const sel = selectedRecipes.has(r.id);
+      return `
+        <div class="jm-meal ${sel ? 'selected' : ''}">
+          <div class="jm-meal-main" onclick="openFromJuan(${r.id})">
+            ${r.image ? `<img src="${escHtml(r.image)}" alt="" class="jm-thumb" loading="lazy">` : `<div class="jm-thumb jm-thumb-empty"></div>`}
+            <div class="jm-meal-text">
+              <div class="jm-meal-type">${mealIcon[m.meal] || ""} ${mealLabel[m.meal] || escHtml(m.meal)}</div>
+              <div class="jm-meal-title">${escHtml(r.title)}</div>
+              <div class="meta"><span class="tag">${escHtml(r.category)}</span>${r.totalTime ? `<span>${escHtml(r.totalTime)}</span>` : ""}</div>
+            </div>
+          </div>
+          <button class="jm-check ${sel ? 'checked' : ''}" aria-label="${sel ? 'Quitar de la compra' : 'Añadir a la compra'}" onclick="event.stopPropagation(); toggleJuanSelect(${r.id})">${sel ? '✓' : ''}</button>
+        </div>`;
+    }).join("");
+    return `
+      <div class="day-card jm-day">
+        <div class="jm-day-head">
+          <h3>${escHtml(d.day)}${d.date ? ` <span class="jm-date">${escHtml(d.date)}</span>` : ""}</h3>
+          <button class="jm-day-btn ${allSel ? 'checked' : ''}" onclick="toggleJuanDay(${di})">${allSel ? '✓ Día' : '+ Día'}</button>
+        </div>
+        ${rows}
+      </div>`;
+  }).join("");
+
   document.getElementById("detailView").innerHTML = `
     <button class="back-btn" onclick="showList()">← Volver</button>
-    <h2 style="margin-bottom:16px">Menú de Juan</h2>
-    <p style="color:var(--text-secondary)">Aquí se cargará el menú semanal que genere Juan Llorca cuando lo tengamos en formato JSON.</p>
-    <div class="day-card" style="margin-top:20px">
-      <p>Próximamente: menú actualizado automáticamente desde el bot.</p>
+    <h2 style="margin-bottom:12px">Menú de Juan</h2>
+    <div class="jm-toolbar">
+      <label for="jm-week" class="jm-week-label">Semana</label>
+      <select id="jm-week" class="sort-select jm-week" onchange="showJuanMenu(this.value)">
+        ${juanMenus.map(w => `<option value="${escHtml(w.id)}" ${w.id === week.id ? 'selected' : ''}>${escHtml(w.label)}</option>`).join("")}
+      </select>
     </div>
+    <div class="jm-status">
+      <span>${nSel > 0 ? `${nSel} ${nSel === 1 ? 'plato seleccionado' : 'platos seleccionados'} para la compra` : 'Marca platos o días enteros para hacer la lista de la compra'}</span>
+      ${nSel > 0 ? `<button class="jm-clear" onclick="clearJuanSelection()">Limpiar selección</button>` : ""}
+    </div>
+    <p class="jm-hint">Toca un plato para ver su receta ajustada a «Mi familia». Marca la casilla para añadirlo a la compra.</p>
+    ${daysHtml}
+    <div style="height:70px"></div>
+  `;
+  updateFloatingButton();
+  window.scrollTo(0, y);
+}
+
+function openFromJuan(id) {
+  juanScroll = window.scrollY;
+  showDetail(id, "juanMenu");
+}
+
+function toggleJuanSelect(id) {
+  if (selectedRecipes.has(id)) selectedRecipes.delete(id);
+  else selectedRecipes.add(id);
+  saveSelected();
+  showJuanMenu();
+}
+
+function toggleJuanDay(di) {
+  const week = getJuanWeek(currentJuanWeek);
+  const ids = juanMealIds(week.days[di]);
+  const allSel = ids.length > 0 && ids.every(id => selectedRecipes.has(id));
+  ids.forEach(id => allSel ? selectedRecipes.delete(id) : selectedRecipes.add(id));
+  saveSelected();
+  showJuanMenu();
+}
+
+function clearJuanSelection() {
+  selectedRecipes.clear();
+  saveSelected();
+  showJuanMenu();
+}
+
+function goBackFromDetail() {
+  if (lastView === "juanMenu") showJuanMenu();
+  else showList();
+}
+
+// ---------- Lista de la compra combinada ----------
+const SHOP_CHECK_KEY = "crossnutrition-compra-tachados";
+function loadShopChecks() {
+  try { const a = JSON.parse(localStorage.getItem(SHOP_CHECK_KEY) || "[]"); return new Set(Array.isArray(a) ? a : []); }
+  catch (e) { return new Set(); }
+}
+let combinedChecked = loadShopChecks();
+function saveShopChecks() {
+  try { localStorage.setItem(SHOP_CHECK_KEY, JSON.stringify([...combinedChecked])); } catch (e) {}
+}
+
+function normIngName(name) {
+  return String(name || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/[.,;:]+$/, "");
+}
+const UNIT_CANON = {
+  "g": "g", "gr": "g", "grs": "g", "gramo": "g", "gramos": "g",
+  "kg": "kg", "kilo": "kg", "kilos": "kg",
+  "ml": "ml", "mililitro": "ml", "mililitros": "ml",
+  "l": "l", "litro": "l", "litros": "l",
+  "cda": "cda", "cdas": "cda", "cucharada": "cda", "cucharadas": "cda",
+  "cdta": "cdta", "cdtas": "cdta", "cucharadita": "cdta", "cucharaditas": "cdta",
+  "diente": "diente", "dientes": "diente",
+  "unidad": "unidad", "unidades": "unidad", "ud": "unidad", "uds": "unidad", "u": "unidad",
+  "pellizco": "pellizco", "pellizcos": "pellizco",
+  "pizca": "pizca", "pizcas": "pizca",
+  "rama": "rama", "ramas": "rama",
+  "ramita": "ramita", "ramitas": "ramita",
+  "hoja": "hoja", "hojas": "hoja",
+  "tallo": "tallo", "tallos": "tallo",
+  "lata": "lata", "latas": "lata",
+  "tarro": "tarro", "tarros": "tarro",
+  "manojo": "manojo", "manojos": "manojo",
+  "taza": "taza", "tazas": "taza",
+  "limón": "limón", "limones": "limón",
+  "lima": "lima", "limas": "lima",
+  "naranja": "naranja", "naranjas": "naranja",
+  "loncha": "loncha", "lonchas": "loncha"
+};
+function canonUnit(u) {
+  const s = String(u || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/\.$/, "");
+  return UNIT_CANON[s] || s;
+}
+// Grupo de unidades compatibles y factor a la unidad base del grupo
+function unitGroup(u) {
+  const c = canonUnit(u);
+  if (c === "g") return { group: "masa", factor: 1 };
+  if (c === "kg") return { group: "masa", factor: 1000 };
+  if (c === "ml") return { group: "volumen", factor: 1 };
+  if (c === "l") return { group: "volumen", factor: 1000 };
+  return { group: c, factor: 1 };
+}
+
+function combinedTargetServings() {
+  if (familyProfile && familyProfile.mode !== "manual") return familyRations(familyProfile);
+  return currentPeople;
+}
+function combinedServingsLabel() {
+  if (familyProfile && familyProfile.mode !== "manual") return `Mi familia (${familyPeople(familyProfile)} personas ≈ ${fmtRations(familyRations(familyProfile))} raciones)`;
+  return `Para ${fmtRations(currentPeople)} ${Math.abs(currentPeople) === 1 ? 'ración' : 'raciones'} por receta`;
+}
+
+function aggregateShopping(ids) {
+  const target = combinedTargetServings();
+  const groups = new Map();
+  ids.forEach(id => {
+    const recipe = recipes.find(r => r.id === id);
+    if (!recipe) return;
+    const factor = target / (recipe.baseServings || 1);
+    (recipe.ingredients || []).forEach(ing => {
+      const name = normIngName(ing.name);
+      const hasQty = ing.quantity !== null && ing.quantity !== undefined && !isNaN(ing.quantity);
+      const ug = unitGroup(ing.unit);
+      // Sin cantidad («al gusto»): se agrupa con cualquier entrada del mismo ingrediente
+      const key = hasQty ? name + "|" + ug.group : name + "|__sincantidad";
+      let g = groups.get(key);
+      if (!g) {
+        g = { name: String(ing.name || "").trim(), norm: name, group: hasQty ? ug.group : null, base: 0, hasQty: false, recipes: new Set() };
+        groups.set(key, g);
+      }
+      if (hasQty) {
+        const q = ing.noScale ? ing.quantity : ing.quantity * factor;
+        g.base += q * ug.factor;
+        g.hasQty = true;
+      }
+      g.recipes.add(id);
+    });
+  });
+  // Los «al gusto» se unen a la entrada con cantidad del mismo ingrediente, si existe
+  const out = [];
+  const byName = new Map();
+  groups.forEach(g => {
+    if (g.group === null) return;
+    out.push(g);
+    if (!byName.has(g.norm)) byName.set(g.norm, g);
+  });
+  groups.forEach(g => {
+    if (g.group !== null) return;
+    const other = byName.get(g.norm);
+    if (other) g.recipes.forEach(id => other.recipes.add(id));
+    else out.push(g);
+  });
+  return out.map(g => {
+    let quantity = null, unit = "";
+    if (g.hasQty) {
+      if (g.group === "masa") { if (g.base >= 1000) { quantity = g.base / 1000; unit = "kg"; } else { quantity = g.base; unit = "g"; } }
+      else if (g.group === "volumen") { if (g.base >= 1000) { quantity = g.base / 1000; unit = "l"; } else { quantity = g.base; unit = "ml"; } }
+      else { quantity = g.base; unit = g.group; }
+      quantity = kitchenRound(quantity, unit);
+    }
+    return { key: g.norm + "|" + (g.group || ""), name: g.name, quantity, unit, count: g.recipes.size };
+  }).sort((a, b) => a.name.localeCompare(b.name, "es"));
+}
+
+let combinedListCache = [];
+
+function showCombinedShopping() {
+  if (selectedRecipes.size === 0) return;
+  if (currentView !== "combined") {
+    combinedReturn = currentView === "juanMenu" ? "juanMenu"
+      : currentView === "detail" ? (lastView === "juanMenu" ? "juanMenu" : "list")
+      : currentView === "list" ? "list"
+      : (lastView === "juanMenu" ? "juanMenu" : "list");
+  }
+  currentView = "combined";
+  const list = aggregateShopping([...selectedRecipes]);
+  combinedListCache = list;
+  const nChecked = list.filter(i => combinedChecked.has(i.key)).length;
+
+  document.getElementById("listView").classList.add("hidden");
+  document.getElementById("detailView").classList.add("active");
+  document.getElementById("floatingShop").classList.remove("show");
+
+  document.getElementById("detailView").innerHTML = `
+    <button class="back-btn" onclick="backFromCombined()">← Volver</button>
+    <h2 style="margin-bottom:8px">Lista de la compra combinada</h2>
+    <p style="color:var(--text-secondary);margin-bottom:6px">${selectedRecipes.size} ${selectedRecipes.size === 1 ? 'receta' : 'recetas'} · ${combinedServingsLabel()}</p>
+    <div class="jm-status">
+      <span>${nChecked} de ${list.length} marcados · Toca para tachar</span>
+      ${nChecked > 0 ? `<button class="jm-clear" onclick="clearCombinedChecks()">Desmarcar todo</button>` : ""}
+    </div>
+    ${list.map((i, idx) => {
+      const isChecked = combinedChecked.has(i.key);
+      return `
+        <div class="ingredient ${isChecked ? 'checked' : ''}" onclick="toggleCombinedItem(${idx})">
+          <div class="ingredient-row">
+            <div class="checkbox ${isChecked ? 'checked' : ''}"></div>
+            <span>${escHtml(i.name)}${i.count > 1 ? ` <small class="cs-count">×${i.count} recetas</small>` : ""}</span>
+            <span style="margin-left:auto;white-space:nowrap;padding-left:8px">${i.quantity === null ? "" : qtyText(i.quantity, i.unit)}</span>
+          </div>
+        </div>
+      `;
+    }).join("")}
+    <div style="height:40px"></div>
   `;
 }
 
+function toggleCombinedItem(idx) {
+  const i = combinedListCache[idx];
+  if (!i) return;
+  if (combinedChecked.has(i.key)) combinedChecked.delete(i.key);
+  else combinedChecked.add(i.key);
+  saveShopChecks();
+  const y = window.scrollY;
+  showCombinedShopping();
+  window.scrollTo(0, y);
+}
+
+function clearCombinedChecks() {
+  combinedListCache.forEach(i => combinedChecked.delete(i.key));
+  saveShopChecks();
+  showCombinedShopping();
+}
+
+function backFromCombined() {
+  if (combinedReturn === "juanMenu") showJuanMenu();
+  else showList();
+}
+
 if (familyProfile && familyProfile.mode !== "manual") currentPeople = familyRations(familyProfile);
+selectedRecipes = new Set([...selectedRecipes].filter(id => recipes.some(r => r.id === id)));
 renderList();
+updateFloatingButton();
 </script>
 </body>
 </html>
