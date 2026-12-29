@@ -156,14 +156,11 @@
     border-color: var(--accent);
   }
   .select-check.checked::after {
-    content: "✓";
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    content: "";
+    display: block;
+    width: 100%;
     height: 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
   }
   .recipe-image {
     width: 100%;
@@ -288,7 +285,7 @@
     justify-content: center;
   }
   .checkbox.checked { background: var(--green); border-color: var(--green); }
-  .checkbox.checked::after { content: "✓"; color: white; font-size: 14px; font-weight: bold; }
+  .checkbox.checked::after { content: ""; display: block; width: 100%; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7'/%3E%3C/svg%3E") center / 14px 14px no-repeat; }
   .ingredient-row { display: flex; align-items: center; width: 100%; }
   .nutrition { background: var(--card); border-radius: 12px; padding: 16px; margin: 16px 0; }
   .nutrition-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; margin-top: 10px; }
@@ -615,6 +612,84 @@
     .panel { padding: 18px 16px; }
     .ings li, .steps p { font-size: 17px; }
   }
+
+  /* ---------- Bloque 3: resto de pantallas ---------- */
+  .screen { max-width: 860px; margin: 0 auto; }
+  .screen-head { padding: 4px 0 6px; }
+  .screen-head h1 { font-family: var(--font-head); font-weight: 600; font-size: 48px; line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em; margin-top: 4px; }
+  .screen-sub { color: var(--text-secondary); margin-top: 8px; font-size: 16px; }
+  .screen .panel { margin-top: 14px; }
+  .screen .panel + .panel { margin-top: 14px; }
+  .btn-b3 { min-height: 46px; padding: 0 20px; border-radius: 4px; border: 0; background: var(--accent); color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-b3.block { width: 100%; }
+  .btn-b3.outline { background: transparent; color: #111; border: 1.5px solid #111; border-radius: 999px; font-size: 17px; min-height: 40px; padding: 0 16px; }
+  .btn-b3.danger { background: transparent; color: #B91C1C; border: 1.5px solid #B91C1C; border-radius: 999px; font-size: 17px; }
+  .btn-b3 svg { width: 16px; height: 16px; }
+
+  /* Menú de Juan */
+  .jm-toolbar { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; }
+  .jm-week-label { font-family: var(--font-head); font-weight: 600; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+  .jm-week, #sortPanel .sort-select { flex: 1; height: 46px; background: #fff; color: var(--text); border: 1px solid #CFCFCF; border-radius: 4px; padding: 0 12px; font-size: 16px; margin-left: 0; }
+  #sortPanel .sort-select { flex: none; min-width: 180px; }
+  .jm-status { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 12px 16px; margin: 14px 0 8px; font-size: 15px; }
+  .jm-clear { background: transparent; border: 1.5px solid #111; color: #111; border-radius: 999px; padding: 6px 14px; font-family: var(--font-head); font-weight: 600; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; }
+  .jm-hint { color: var(--text-secondary); font-size: 14px; margin: 4px 0 14px; }
+  .day-card.jm-day { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 16px 18px; margin-bottom: 14px; }
+  .jm-day-head h3 { font-size: 28px; }
+  .jm-date { color: var(--text-secondary); font-weight: 600; font-size: 18px; margin-left: 4px; }
+  .jm-day-btn { background: #fff; color: #111; border: 1.5px solid #111; border-radius: 999px; padding: 0 16px; min-height: 38px; font-family: var(--font-head); font-weight: 600; font-size: 16px; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .jm-day-btn.checked { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .jm-day-btn svg, .jm-check svg { width: 16px; height: 16px; }
+  .jm-meal { padding: 10px 0; border-top: 1px solid #ECECEC; }
+  .jm-meal-type { font-family: var(--font-head); font-weight: 600; font-size: 14px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+  .jm-meal-title { font-family: var(--font-head); font-weight: 600; font-size: 22px; line-height: 1.05; text-transform: uppercase; }
+  .jm-meal.selected .jm-meal-title { color: var(--accent); }
+  .jm-meal .meta { font-size: 13px; color: #4A4A4A; gap: 6px 10px; }
+  .jm-meal .meta .tag { font-family: var(--font-head); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 14px; color: #222; background: none; padding: 0; }
+  .jm-thumb { width: 84px; height: 62px; border-radius: 4px; }
+  .jm-check { width: 40px; height: 40px; border-radius: 999px; border: 1.5px solid #111; background: #fff; color: #111; display: inline-flex; align-items: center; justify-content: center; }
+  .jm-check.checked { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Crear menú */
+  .menu-controls { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 8px 20px; margin: 14px 0; }
+  .menu-row { padding: 10px 0; margin: 0; border-bottom: 1px solid #ECECEC; font-size: 17px; }
+  .menu-row:last-child { border-bottom: 0; }
+  .menu-controls .stepper button, .fam-stepper button { width: 40px; height: 40px; border-radius: 999px; border: 1.5px solid #111; background: #fff; color: #111; font-size: 22px; line-height: 1; cursor: pointer; }
+  .menu-controls .stepper strong { font-size: 26px; min-width: 28px; text-align: center; }
+  .total-count { text-align: center; margin: 12px 0; font-family: var(--font-head); font-weight: 600; font-size: 22px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .day-card:not(.jm-day) { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 14px 18px; margin-bottom: 12px; font-size: 16px; }
+  .day-card:not(.jm-day) h3 { font-size: 26px; margin-bottom: 4px; }
+  .gen-title { margin: 22px 0 12px; font-size: 30px; }
+
+  /* Listas de la compra */
+  .shop-list { list-style: none; background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 4px 18px; margin-top: 12px; }
+  .shop-list .ingredient { background: none; border-radius: 0; padding: 12px 0; margin: 0; border-bottom: 1px solid #ECECEC; font-size: 17px; }
+  .shop-list .ingredient:last-child { border-bottom: 0; }
+  .shop-list .ingredient .qty { white-space: nowrap; font-weight: 600; margin-left: auto; padding-left: 12px; }
+  .checkbox { width: 22px; height: 22px; border: 1.5px solid #111; border-radius: 4px; margin-right: 12px; flex: none; }
+  .checkbox.checked { background: var(--accent); border-color: var(--accent); }
+  .ingredient.checked { opacity: 0.55; }
+
+  /* Mi familia */
+  .modal { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 24px; }
+  .modal h3 { font-size: 34px; line-height: 1; }
+  .modal h4 { font-family: var(--font-head); font-weight: 600; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; margin: 18px 0 4px; }
+  .fam-row { padding: 12px 0; }
+  .fam-row label { font-size: 16px; }
+  .fam-row input { border: 1px solid #CFCFCF; border-radius: 4px; }
+  .fam-stepper span { font-family: var(--font-head); font-weight: 600; font-size: 24px; }
+  .fam-actions button { min-height: 44px; border-radius: 4px; font-family: var(--font-head); font-weight: 600; font-size: 18px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .fam-actions .btn-secondary { background: #fff; color: #111; border: 1.5px solid #111 !important; border-radius: 999px; }
+  .fam-actions .btn-danger { border-radius: 999px; border: 1.5px solid #B91C1C !important; }
+
+  @media (max-width: 820px) {
+    .screen-head h1 { font-size: 40px; }
+    .day-card.jm-day { padding: 12px 14px; }
+    .jm-meal-title { font-size: 20px; }
+    .shop-list { padding: 2px 14px; }
+    .modal { padding: 20px 16px; }
+  }
+
 </style>
 </head>
 <body>
@@ -34867,7 +34942,7 @@ function renderFamilyModal() {
       ${row("Adultos", "", "adults")}
       ${row("Niños", "", "children")}
       ${row("Personas con ración grande", "primero los adultos; si son más, también niños", "large")}
-      <h4 style="margin:16px 0 4px;font-size:0.95rem">Tamaño de ración (raciones estándar)</h4>
+      <h4>Tamaño de ración (raciones estándar)</h4>
       ${frow("Adulto", "por defecto 1", "adultFactor")}
       ${frow("Niño", "por defecto 0,75", "childFactor")}
       ${frow("Ración grande", "multiplica la ración de adulto; por defecto ×1,5", "largeFactor")}
@@ -34989,7 +35064,7 @@ function updateNav() {
   const hs = document.querySelector(".header-shop");
   if (hs) hs.classList.toggle("has-items", n > 0);
   const c = document.querySelector(".container");
-  if (c) c.classList.toggle("wide", currentView === "list" || currentView === "detail");
+  if (c) c.classList.add("wide");
 }
 
 function openShopFromNav() {
@@ -35306,9 +35381,14 @@ function showShopping() {
   const scaled = r.ingredients.map(i => ({ ...i, quantity: scaledQty(i, factor) }));
 
   document.getElementById("detailView").innerHTML = `
-    <button class="back-btn" onclick="renderDetail()">← Volver a la receta</button>
-    <h2 style="margin-bottom:16px">Lista de la compra</h2>
-    <p style="color:var(--text-secondary);margin-bottom:16px">${servingsLabel()} · Toca para marcar</p>
+    <div class="screen">
+    <button class="back-btn back" onclick="renderDetail()">${SVG_BACK} Volver a la receta</button>
+    <div class="screen-head">
+      <p class="kicker">${escHtml(titleText(r))}</p>
+      <h1>Lista de la compra</h1>
+      <p class="screen-sub">${servingsLabel()} · Toca para marcar</p>
+    </div>
+    <div class="shop-list">
     ${scaled.map((i, idx) => {
       const key = i.name + idx;
       const isChecked = checkedItems.has(key);
@@ -35316,13 +35396,16 @@ function showShopping() {
         <div class="ingredient ${isChecked ? 'checked' : ''}" onclick="toggleItem('${key}')">
           <div class="ingredient-row">
             <div class="checkbox ${isChecked ? 'checked' : ''}"></div>
-            <span>${i.name}</span>
-            <span style="margin-left:auto">${qtyText(i.quantity === null ? null : (i.noScale ? i.quantity : kitchenRound(i.quantity, i.unit)), i.unit)}</span>
+            <span>${escHtml(i.name)}</span>
+            <span class="qty">${qtyText(i.quantity === null ? null : (i.noScale ? i.quantity : kitchenRound(i.quantity, i.unit)), i.unit)}</span>
           </div>
         </div>
       `;
     }).join("")}
+    </div>
+    </div>
   `;
+  updateNav();
 }
 
 function toggleItem(key) {
@@ -35337,19 +35420,24 @@ function showMenuCreator() {
   document.getElementById("listView").classList.add("hidden");
   document.getElementById("detailView").classList.add("active");
   document.getElementById("detailView").innerHTML = `
-    <button class="back-btn" onclick="showList()">← Volver</button>
-    <h2 style="margin-bottom:16px">Crear menú</h2>
+    <div class="screen">
+    <button class="back-btn back" onclick="showList()">${SVG_BACK} Volver</button>
+    <div class="screen-head">
+      <p class="kicker">Planifica la semana</p>
+      <h1>Crear menú</h1>
+    </div>
     <div class="menu-controls">
       <div class="menu-row">
         <span>¿Para cuántos días?</span>
-        <div>
-          <button onclick="changeDays(-1)">−</button>
-          <span style="margin:0 12px;font-weight:600" id="menu-days">7</span>
-          <button onclick="changeDays(1)">+</button>
+        <div class="stepper">
+          <button onclick="changeDays(-1)" aria-label="Menos días">−</button>
+          <strong id="menu-days">7</strong>
+          <button onclick="changeDays(1)" aria-label="Más días">+</button>
         </div>
       </div>
     </div>
-    <button class="shop-btn" onclick="askCategories()">Continuar</button>
+    <button class="btn-b3 block" onclick="askCategories()">Continuar</button>
+    </div>
   `;
 }
 
@@ -35364,24 +35452,29 @@ function askCategories() {
   const days = parseInt(document.getElementById("menu-days").textContent);
   const totalMeals = days * 2;
   document.getElementById("detailView").innerHTML = `
-    <button class="back-btn" onclick="showMenuCreator()">← Atrás</button>
-    <h2 style="margin-bottom:8px">Distribuye las comidas</h2>
-    <p style="color:var(--text-secondary);margin-bottom:16px">${days} días · ${totalMeals} comidas (2 por día)</p>
+    <div class="screen">
+    <button class="back-btn back" onclick="showMenuCreator()">${SVG_BACK} Atrás</button>
+    <div class="screen-head">
+      <p class="kicker">Crear menú</p>
+      <h1>Distribuye las comidas</h1>
+      <p class="screen-sub">${days} días · ${totalMeals} comidas (2 por día)</p>
+    </div>
     <div class="menu-controls">
       ${categories.map(cat => `
         <div class="menu-row">
           <span>${cat}</span>
-          <div>
-            <button onclick="changeMenuCount('${cat}', -1)">−</button>
-            <span style="margin:0 12px;font-weight:600" id="count-${cat}">0</span>
-            <button onclick="changeMenuCount('${cat}', 1)">+</button>
+          <div class="stepper">
+            <button onclick="changeMenuCount('${cat}', -1)" aria-label="Menos">−</button>
+            <strong id="count-${cat}">0</strong>
+            <button onclick="changeMenuCount('${cat}', 1)" aria-label="Más">+</button>
           </div>
         </div>
       `).join("")}
     </div>
-    <p id="total-count" style="text-align:center;margin:12px 0;font-weight:600">Total: 0 / ${totalMeals}</p>
-    <button class="shop-btn" onclick="generateMenu(${days}, ${totalMeals})">Generar menú</button>
+    <p id="total-count" class="total-count">Total: 0 / ${totalMeals}</p>
+    <button class="btn-b3 block" onclick="generateMenu(${days}, ${totalMeals})">Generar menú</button>
     <div id="menuResult"></div>
+    </div>
   `;
 }
 
@@ -35434,15 +35527,15 @@ function generateMenu(days, totalMeals) {
   }
 
   const dayNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-  let html = "<h3 style='margin:20px 0 12px'>Menú generado</h3>";
+  let html = "<h2 class='gen-title'>Menú generado</h2>";
   for (let d = 0; d < days; d++) {
     const lunch = plan[d * 2];
     const dinner = plan[d * 2 + 1];
     html += `
       <div class="day-card">
         <h3>${dayNames[d % 7]}</h3>
-        <div style="margin-bottom:8px"><strong>Comida:</strong> ${lunch.recipe.title} <span style="color:var(--text-secondary)">(${lunch.category})</span></div>
-        <div><strong>Cena:</strong> ${dinner.recipe.title} <span style="color:var(--text-secondary)">(${dinner.category})</span></div>
+        <div style="margin-bottom:8px"><strong>Comida:</strong> ${escHtml(lunch.recipe.id ? titleText(lunch.recipe) : lunch.recipe.title)} <span style="color:var(--text-secondary)">(${lunch.category})</span></div>
+        <div><strong>Cena:</strong> ${escHtml(dinner.recipe.id ? titleText(dinner.recipe) : dinner.recipe.title)} <span style="color:var(--text-secondary)">(${dinner.category})</span></div>
       </div>
     `;
   }
@@ -35481,7 +35574,6 @@ function showJuanMenu(weekId) {
 
   const nSel = selectedRecipes.size;
   const mealLabel = { brunch: "Brunch", comida: "Comida", cena: "Cena" };
-  const mealIcon = { brunch: "🍳", comida: "☀️", cena: "🌙" };
 
   const daysHtml = week.days.map((d, di) => {
     const ids = juanMealIds(d);
@@ -35495,27 +35587,31 @@ function showJuanMenu(weekId) {
           <div class="jm-meal-main" onclick="openFromJuan(${r.id})">
             ${r.image ? `<img src="${escHtml(r.image)}" alt="" class="jm-thumb" loading="lazy">` : `<div class="jm-thumb jm-thumb-empty"></div>`}
             <div class="jm-meal-text">
-              <div class="jm-meal-type">${mealIcon[m.meal] || ""} ${mealLabel[m.meal] || escHtml(m.meal)}</div>
-              <div class="jm-meal-title">${escHtml(r.title)}</div>
+              <div class="jm-meal-type">${mealLabel[m.meal] || escHtml(m.meal)}</div>
+              <div class="jm-meal-title">${escHtml(titleText(r))}</div>
               <div class="meta"><span class="tag">${escHtml(r.category)}</span>${r.totalTime ? `<span>${escHtml(r.totalTime)}</span>` : ""}</div>
             </div>
           </div>
-          <button class="jm-check ${sel ? 'checked' : ''}" aria-label="${sel ? 'Quitar de la compra' : 'Añadir a la compra'}" onclick="event.stopPropagation(); toggleJuanSelect(${r.id})">${sel ? '✓' : ''}</button>
+          <button class="jm-check ${sel ? 'checked' : ''}" aria-label="${sel ? 'Quitar de la compra' : 'Añadir a la compra'}" onclick="event.stopPropagation(); toggleJuanSelect(${r.id})">${sel ? SVG_CHECK : SVG_PLUS}</button>
         </div>`;
     }).join("");
     return `
       <div class="day-card jm-day">
         <div class="jm-day-head">
           <h3>${escHtml(d.day)}${d.date ? ` <span class="jm-date">${escHtml(d.date)}</span>` : ""}</h3>
-          <button class="jm-day-btn ${allSel ? 'checked' : ''}" onclick="toggleJuanDay(${di})">${allSel ? '✓ Día' : '+ Día'}</button>
+          <button class="jm-day-btn ${allSel ? 'checked' : ''}" onclick="toggleJuanDay(${di})">${allSel ? SVG_CHECK + ' Día' : SVG_PLUS + ' Día'}</button>
         </div>
         ${rows}
       </div>`;
   }).join("");
 
   document.getElementById("detailView").innerHTML = `
-    <button class="back-btn" onclick="showList()">← Volver</button>
-    <h2 style="margin-bottom:12px">Menú de Juan</h2>
+    <div class="screen">
+    <button class="back-btn back" onclick="showList()">${SVG_BACK} Volver</button>
+    <div class="screen-head">
+      <p class="kicker">Menú semanal</p>
+      <h1>Menú de Juan</h1>
+    </div>
     <div class="jm-toolbar">
       <label for="jm-week" class="jm-week-label">Semana</label>
       <select id="jm-week" class="sort-select jm-week" onchange="showJuanMenu(this.value)">
@@ -35528,7 +35624,8 @@ function showJuanMenu(weekId) {
     </div>
     <p class="jm-hint">Toca un plato para ver su receta ajustada a «Mi familia». Marca la casilla para añadirlo a la compra.</p>
     ${daysHtml}
-    <div style="height:70px"></div>
+    <div style="height:40px"></div>
+    </div>
   `;
   updateFloatingButton();
   window.scrollTo(0, y);
@@ -35698,13 +35795,18 @@ function showCombinedShopping() {
   document.getElementById("detailView").classList.add("active");
 
   document.getElementById("detailView").innerHTML = `
-    <button class="back-btn" onclick="backFromCombined()">← Volver</button>
-    <h2 style="margin-bottom:8px">Lista de la compra combinada</h2>
-    <p style="color:var(--text-secondary);margin-bottom:6px">${selectedRecipes.size} ${selectedRecipes.size === 1 ? 'receta' : 'recetas'} · ${combinedServingsLabel()}</p>
+    <div class="screen">
+    <button class="back-btn back" onclick="backFromCombined()">${SVG_BACK} Volver</button>
+    <div class="screen-head">
+      <p class="kicker">Lista de la compra</p>
+      <h1>Lista de la compra combinada</h1>
+      <p class="screen-sub">${selectedRecipes.size} ${selectedRecipes.size === 1 ? 'receta' : 'recetas'} · ${combinedServingsLabel()}</p>
+    </div>
     <div class="jm-status">
       <span>${nChecked} de ${list.length} marcados · Toca para tachar</span>
       ${nChecked > 0 ? `<button class="jm-clear" onclick="clearCombinedChecks()">Desmarcar todo</button>` : ""}
     </div>
+    <div class="shop-list">
     ${list.map((i, idx) => {
       const isChecked = combinedChecked.has(i.key);
       return `
@@ -35712,13 +35814,16 @@ function showCombinedShopping() {
           <div class="ingredient-row">
             <div class="checkbox ${isChecked ? 'checked' : ''}"></div>
             <span>${escHtml(i.name)}${i.count > 1 ? ` <small class="cs-count">×${i.count} recetas</small>` : ""}</span>
-            <span style="margin-left:auto;white-space:nowrap;padding-left:8px">${i.quantity === null ? "" : qtyText(i.quantity, i.unit)}</span>
+            <span class="qty">${i.quantity === null ? "" : qtyText(i.quantity, i.unit)}</span>
           </div>
         </div>
       `;
     }).join("")}
+    </div>
     <div style="height:40px"></div>
+    </div>
   `;
+  updateNav();
 }
 
 function toggleCombinedItem(idx) {
